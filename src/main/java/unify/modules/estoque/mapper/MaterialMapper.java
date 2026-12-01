@@ -1,7 +1,7 @@
 package unify.modules.estoque.mapper;
 
-import unify.modules.estoque.dto.CriarMaterialRequest;
-import unify.modules.estoque.dto.MaterialResponse;
+import unify.modules.estoque.dto.MaterialDtos.CriarMaterialRequest;
+import unify.modules.estoque.dto.MaterialDtos.MaterialResponse;
 import unify.modules.estoque.model.Material;
 
 public final class MaterialMapper {

@@ -5,7 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import unify.modules.estoque.dto.*;
+import unify.modules.estoque.dto.MaterialDtos.*;
 import unify.modules.estoque.service.MaterialService;
 
 import java.util.List;

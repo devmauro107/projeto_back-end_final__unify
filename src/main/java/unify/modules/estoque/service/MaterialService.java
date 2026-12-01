@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import unify.exception.ResourceNotFoundException;
-import unify.modules.estoque.dto.*;
+import unify.modules.estoque.dto.MaterialDtos.*;
 import unify.modules.estoque.mapper.MaterialMapper;
 import unify.modules.estoque.model.Material;
 import unify.modules.estoque.model.PedidoMaterial;
