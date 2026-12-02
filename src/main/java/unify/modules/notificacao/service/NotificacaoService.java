@@ -17,29 +17,22 @@ import unify.modules.pedido.model.Pedido;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/**
- * Service responsável pelas regras de negócio
- * relacionadas ao registro e consulta de notificações.
- */
+
 @Service
 @RequiredArgsConstructor
 public class NotificacaoService {
 
     private final NotificacaoRepository notificacaoRepository;
 
-    /**
-     * EntityManager utilizado para localizar um pedido existente.
-     */
+
     @PersistenceContext
     private EntityManager entityManager;
 
-    /**
-     * Registra uma nova notificação vinculada a um pedido.
-     */
+
     @Transactional
     public NotificacaoResponseDTO registrar(NotificacaoRequestDTO dados) {
 
-        // Verifica se o pedido informado realmente existe.
+
         Pedido pedido = entityManager.find(Pedido.class, dados.pedidoId());
 
         if (pedido == null) {
@@ -48,27 +41,24 @@ public class NotificacaoService {
             );
         }
 
-        // Cria a notificação e associa ao pedido encontrado.
         Notificacao notificacao = new Notificacao();
 
         notificacao.setPedido(pedido);
         notificacao.setMensagem(dados.mensagem());
         notificacao.setDataEnvio(LocalDateTime.now());
 
-        // Salva a notificação no banco de dados.
+
         Notificacao notificacaoSalva =
                 notificacaoRepository.save(notificacao);
 
         return NotificacaoResponseDTO.fromEntity(notificacaoSalva);
     }
 
-    /**
-     * Consulta o histórico de notificações de um pedido.
-     */
+
     @Transactional(readOnly = true)
     public List<NotificacaoResponseDTO> listarPorPedido(Long pedidoId) {
 
-        // Verifica se o pedido existe antes de consultar seu histórico.
+
         Pedido pedido = entityManager.find(Pedido.class, pedidoId);
 
         if (pedido == null) {

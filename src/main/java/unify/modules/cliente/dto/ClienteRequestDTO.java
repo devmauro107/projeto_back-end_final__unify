@@ -5,10 +5,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-/**
- * DTO responsável por receber os dados enviados
- * pelo usuário ao cadastrar ou atualizar um cliente.
- */
+
 public record ClienteRequestDTO(
 
         @NotBlank(message = "O nome do cliente é obrigatório.")

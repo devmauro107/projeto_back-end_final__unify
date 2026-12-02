@@ -14,10 +14,7 @@ import unify.modules.cliente.service.ClienteService;
 import java.net.URI;
 import java.util.List;
 
-/**
- * Controller responsável por disponibilizar
- * os endpoints REST para gerenciamento de clientes.
- */
+
 @RestController
 @RequestMapping("/clientes")
 @RequiredArgsConstructor
@@ -25,9 +22,7 @@ public class ClienteController {
 
     private final ClienteService clienteService;
 
-    /**
-     * Cadastra um novo cliente.
-     */
+
     @PostMapping
     public ResponseEntity<ClienteResponseDTO> cadastrar(
             @Valid @RequestBody ClienteRequestDTO dados) {
@@ -39,18 +34,13 @@ public class ClienteController {
                 .body(cliente);
     }
 
-    /**
-     * Lista todos os clientes cadastrados.
-     */
+
     @GetMapping
     public ResponseEntity<List<ClienteResponseDTO>> listarTodos() {
 
         return ResponseEntity.ok(clienteService.listarTodos());
     }
 
-    /**
-     * Busca um cliente pelo seu ID.
-     */
     @GetMapping("/{id}")
     public ResponseEntity<ClienteResponseDTO> buscarPorId(
             @PathVariable Long id) {
@@ -58,9 +48,7 @@ public class ClienteController {
         return ResponseEntity.ok(clienteService.buscarPorId(id));
     }
 
-    /**
-     * Atualiza os dados de um cliente.
-     */
+
     @PutMapping("/{id}")
     public ResponseEntity<ClienteResponseDTO> atualizar(
             @PathVariable Long id,
@@ -69,9 +57,7 @@ public class ClienteController {
         return ResponseEntity.ok(clienteService.atualizar(id, dados));
     }
 
-    /**
-     * Exclui um cliente pelo ID.
-     */
+
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void excluir(@PathVariable Long id) {

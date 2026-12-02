@@ -6,10 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
-/**
- * DTO responsável por receber os dados
- * necessários para registrar uma notificação.
- */
+
 public record NotificacaoRequestDTO(
 
         @NotNull(message = "O ID do pedido é obrigatório.")

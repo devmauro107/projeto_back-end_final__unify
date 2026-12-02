@@ -14,19 +14,14 @@ import unify.modules.notificacao.service.NotificacaoService;
 import java.net.URI;
 import java.util.List;
 
-/**
- * Controller responsável pelos endpoints REST
- * do módulo de notificações.
- */
+
 @RestController
 @RequiredArgsConstructor
 public class NotificacaoController {
 
     private final NotificacaoService notificacaoService;
 
-    /**
-     * Registra uma nova notificação.
-     */
+
     @PostMapping("/notificacoes")
     public ResponseEntity<NotificacaoResponseDTO> registrar(
             @Valid @RequestBody NotificacaoRequestDTO dados) {
@@ -39,9 +34,7 @@ public class NotificacaoController {
                 .body(notificacao);
     }
 
-    /**
-     * Consulta todas as notificações de um pedido.
-     */
+
     @GetMapping("/pedidos/{id}/notificacoes")
     public ResponseEntity<List<NotificacaoResponseDTO>> listarPorPedido(
             @PathVariable("id") Long pedidoId) {
