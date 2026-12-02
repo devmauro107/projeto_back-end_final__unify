@@ -2,15 +2,18 @@ package unify.modules.pedido.service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import unify.exception.BusinessException;
 import unify.exception.ResourceNotFoundException;
 import unify.modules.cliente.model.Cliente;
 import unify.modules.cliente.repository.ClienteRepository;
+import unify.modules.financeiro.repository.PagamentoRepository;
 import unify.modules.pedido.dto.PedidoRequest;
 import unify.modules.pedido.dto.PedidoResponse;
 import unify.modules.pedido.model.Pedido;
 import unify.modules.pedido.model.StatusPedido;
 import unify.modules.pedido.repository.PedidoRepository;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -18,10 +21,14 @@ public class PedidoService {
 
     private final PedidoRepository pedidoRepository;
     private  final ClienteRepository clienteRepository;
+    private final PagamentoRepository pagamentoRepository;
 
-    public PedidoService(PedidoRepository pedidoRepository, ClienteRepository clienteRepository) {
+    public PedidoService(PedidoRepository pedidoRepository,
+                         ClienteRepository clienteRepository,
+                         PagamentoRepository pagamentoRepository) {
         this.pedidoRepository = pedidoRepository;
         this.clienteRepository = clienteRepository;
+        this.pagamentoRepository = pagamentoRepository;
     }
 
     /**
@@ -100,6 +107,13 @@ public class PedidoService {
 
         Cliente cliente = clienteRepository.findById(request.clienteId())
                 .orElseThrow(() -> new ResourceNotFoundException("Cliente não encontrado com ID: " + request.clienteId()));
+
+        // Não permite reduzir o valor total abaixo do que já foi pago (saldo ficaria negativo).
+        BigDecimal totalPago = pagamentoRepository.somarPagamentosDoPedido(id);
+        if (request.valorTotal().compareTo(totalPago) < 0) {
+            throw new BusinessException("O novo valor total (" + request.valorTotal()
+                    + ") não pode ser menor que o total já pago (" + totalPago + ").");
+        }
 
         pedido.setProduto(request.produto());
         pedido.setDescricao(request.descricao());
