@@ -131,6 +131,6 @@ public class FinanceiroService {
      * Usa signum() em vez de equals() para não depender da escala do BigDecimal.
      */
     private SituacaoPagamento definirSituacao(BigDecimal saldo) {
-        return saldo.signum() == 0 ? SituacaoPagamento.PAGO : SituacaoPagamento.PENDENTE;
+        return saldo.signum() <= 0 ? SituacaoPagamento.PAGO : SituacaoPagamento.PENDENTE;
     }
 }

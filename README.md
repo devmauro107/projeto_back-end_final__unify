@@ -6,7 +6,7 @@
 
 Clientes, pedidos, pagamentos, estoque e indicadores em **um só lugar**.
 
-![Java](https://img.shields.io/badge/Java-17+-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Java](https://img.shields.io/badge/Java-21+-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
 ![H2](https://img.shields.io/badge/Banco-H2-1B2A41?style=for-the-badge)
 ![Swagger](https://img.shields.io/badge/Swagger-OpenAPI-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)
@@ -135,7 +135,7 @@ stateDiagram-v2
 
 | Tecnologia | Para que serve |
 |---|---|
-| **Java 17+** | Linguagem da aplicação |
+| **Java 21+** | Linguagem da aplicação |
 | **Spring Boot** | Framework para criar a API REST |
 | **Spring Data JPA** | Acesso ao banco de dados sem escrever SQL manualmente |
 | **H2 Database** | Banco de dados em memória usado nesta fase do projeto |
@@ -327,7 +327,7 @@ GET /dashboard
 
 ### Pré-requisitos
 
-- [Java JDK 17 ou superior](https://adoptium.net/)
+- [Java JDK 21 ou superior](https://adoptium.net/)
 - [Maven](https://maven.apache.org/) (ou use o `mvnw` que acompanha o projeto, se existir)
 - [Git](https://git-scm.com/)
 
